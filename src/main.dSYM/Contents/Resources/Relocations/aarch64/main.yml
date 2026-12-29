@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/yashnitindeosthali/Desktop/signal-generator-analyzer/src/main'
+relocations:     []
+...
