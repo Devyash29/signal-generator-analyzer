@@ -35,7 +35,7 @@ vector<double> generateCosine(double A, double f, double fs, int N){
 }
 
 //Generate IQ signal
-vector<complex<double>> generatecomplexSignal(const vector<double> &cosineSignal,const vector<double> &sineSignal){
+vector<complex<double>> generateComplexSignal(const vector<double> &cosineSignal,const vector<double> &sineSignal){
     if(cosineSignal.size() != sineSignal.size()){
         return{};
     }
@@ -66,6 +66,45 @@ vector<double> phase(const vector<complex<double>> &iqSignal){
         iqphase.push_back(arg(v) * rad_to_deg);
     }
     return iqphase;
+}
+
+//Calculate Mean
+double mean(const vector <double> &signal){
+    if(signal.empty()){
+        return 0.0;
+    }
+    double sum = 0.0;
+    for(double sample:signal){
+        sum += sample;
+    }
+    return sum / signal.size();
+}
+
+// Calcultae Peak
+double peak(const vector <double> &signal){
+    if(signal.empty()){
+        return 0.0;
+    }
+    double maxPeak = 0.0;
+    for(double val:signal){
+        if(abs(val) > maxPeak){
+            maxPeak = abs(val);
+        }
+    }
+    return maxPeak;
+}
+
+//Calculate RMS
+double rms(const vector <double> &signal){
+    if(signal.empty()){
+        return 0.0;
+    }
+    double sumSquares = 0.0;
+    for(double val:signal){
+        sumSquares += val * val;
+    }
+    double meanSquare = sumSquares / signal.size();
+    return sqrt(meanSquare);
 }
 
 int main(){
@@ -122,14 +161,6 @@ int main(){
             break;
         }
     }
-    vector<double> sineSignal = generateSine(A,f,fs,N);
-    vector<double> cosineSignal = generateCosine(A,f,fs,N);
-    vector<complex<double>> iqSignal = generatecomplexSignal(cosineSignal,sineSignal);
-    vector<double> iqMagnitude = magnitude(iqSignal);
-    vector<double> iqphase = phase(iqSignal);
 
-    for(int n = 0;n < 10 && n < N;n++){
-        cout << "n=" << n << " | sin=" << sineSignal[n] << " | cos=" << cosineSignal[n]<< " | mag=" << iqMagnitude[n] << " | phase=" << iqphase[n] << " deg\n";
-    }
     return 0;
 }
