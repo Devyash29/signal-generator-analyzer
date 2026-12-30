@@ -42,6 +42,8 @@ python src/signal_plot.py
 
 ![IQ Signal Visualization](results/iq_plot.png)
 
+Example input: A = 10, f = 5 Hz, fs = 100 Hz, N = 20
+
 ## Known Limitations
 
 - The frequency estimate can be off for short signals.
