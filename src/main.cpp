@@ -80,7 +80,7 @@ double mean(const vector <double> &signal){
     return sum / signal.size();
 }
 
-// Calcultae Peak
+// Calculate Peak
 double peak(const vector <double> &signal){
     if(signal.empty()){
         return 0.0;
@@ -105,6 +105,18 @@ double rms(const vector <double> &signal){
     }
     double meanSquare = sumSquares / signal.size();
     return sqrt(meanSquare);
+}
+
+//Calculate Average Power
+double power(const vector<complex<double>>& iqSignal) {
+    if (iqSignal.empty()) {
+        return 0.0;
+    }
+    double sumPower = 0.0;
+    for (const complex<double>& v : iqSignal) {
+        sumPower += norm(v); 
+    }
+    return sumPower / iqSignal.size();
 }
 
 int main(){
@@ -161,6 +173,15 @@ int main(){
             break;
         }
     }
+    vector<double> sineSignal = generateSine(A, f, fs, N);
+    vector<double> cosineSignal = generateCosine(A, f, fs, N);
+    vector<complex<double>> iqSignal = generateComplexSignal(cosineSignal, sineSignal);
+
+    cout << "\n--- Sine Signal Analysis ---\n";
+    cout << "Mean:      " << mean(sineSignal) << "\n";
+    cout << "Peak:      " << peak(sineSignal) << "\n";
+    cout << "RMS:       " << rms(sineSignal) << "\n";
+    cout << "IQ Power:  " << power(iqSignal) << "\n";
 
     return 0;
 }
