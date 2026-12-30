@@ -5,6 +5,7 @@
 #include <limits>
 #include <fstream>
 #include <string>
+#include <iomanip>
 using namespace std;
 
 constexpr double PI = 3.14159265358979323846;
@@ -156,6 +157,7 @@ bool exportToCSV(const string& filename, const vector<complex<double>> &iqSignal
     if(!file.is_open()){
         return false;
     }
+    file << setprecision(12);
     file << "n,t,I,Q\n";
     for(size_t n = 0; n < iqSignal.size();n++){
         double t = static_cast<double>(n)/fs;
@@ -173,6 +175,9 @@ int main(){
     while(true){
         cout << "Amplitude(A): ";
         cin >> A;
+        if (cin.eof()) {
+            return 0;
+        }
         if(cin.fail() || A <= 0){
             cout << "Invalid Amplitude value!\n";
             cin.clear();
@@ -185,6 +190,9 @@ int main(){
     while(true){
         cout << "Frequency(f): ";
         cin >> f;
+        if (cin.eof()) {
+            return 0;
+        }
         if(cin.fail() || f <= 0){
             cout << "Invalid Frequency value!\n";
             cin.clear();
@@ -197,6 +205,9 @@ int main(){
     while(true){
         cout << "Sampling rate(fs): ";
         cin >> fs;
+        if (cin.eof()) {
+            return 0;
+        }
         if(cin.fail() || fs <= 2 * f){    //Nyquist Check
             cout << "Invalid Sample rate value!\n";
             cin.clear();
@@ -209,6 +220,9 @@ int main(){
     while(true){
         cout << "Number of Samples(N): ";
         cin >> N;
+        if (cin.eof()) {
+            return 0;
+        }
         if(cin.fail() || N <= 0){
             cout << "Invalid Number of Samples value!\n";
             cin.clear();
@@ -226,7 +240,13 @@ int main(){
     cout << "Peak:               " << peak(sineSignal) << "\n";
     cout << "RMS:                " << rms(sineSignal) << "\n";
     cout << "IQ Power:           " << power(iqSignal) << "\n";
-    cout << "Estimated Freq:     " << estimateFrequencyZeroCrossing(sineSignal, fs) << " Hz\n";
+    double estFreq = estimateFrequencyZeroCrossing(sineSignal, fs);
+    if(estFreq == 0){
+        cout << "Estimated Freq: Not enough samples\n";
+    }
+    else{
+        cout << "Estimated Freq: " << estFreq << " Hz\n";
+    }
 
     if(exportToCSV("Complex_Signal_Data.csv",iqSignal,fs)){
         cout << "Data is exported to CSV file successfully!\n";
