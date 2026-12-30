@@ -3,6 +3,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 csv_path = Path(__file__).resolve().parent / "Complex_Signal_Data.csv"
+results_dir = Path(__file__).resolve().parent.parent / "results"
 
 t, I, Q = [], [], []
 
@@ -33,5 +34,5 @@ ax2.set_aspect("equal")
 ax2.grid(True)
 
 plt.tight_layout()
-plt.savefig("iq_plot.png", dpi=150)
+plt.savefig(results_dir / "iq_plot.png", dpi=150)
 plt.show()
