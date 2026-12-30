@@ -119,6 +119,31 @@ double power(const vector<complex<double>>& iqSignal) {
     return sumPower / iqSignal.size();
 }
 
+//Frequency Estimation
+double estimateFrequencyZeroCrossing(const vector <double> &signal,double fs){
+    if(signal.size() < 2 || fs <= 0.0){
+        return 0.0;
+    }
+    int crossings = 0;
+    size_t firstcrossing = 0;
+    size_t lastcrossing = 0;
+    for(size_t n = 1;n<signal.size();n++){
+        if(signal[n-1] < 0.0 && signal[n] >= 0.0){
+            if(crossings == 0){
+                firstcrossing = n;
+            }
+            lastcrossing = n;
+            crossings++;
+        }
+    }
+    if(crossings < 2){
+        return 0.0;
+    }
+
+    double frequency = static_cast<double>(crossings - 1) * fs / (lastcrossing - firstcrossing);
+    return frequency;
+}
+
 int main(){
     // Parameters List
     double A,f,fs;
@@ -176,12 +201,12 @@ int main(){
     vector<double> sineSignal = generateSine(A, f, fs, N);
     vector<double> cosineSignal = generateCosine(A, f, fs, N);
     vector<complex<double>> iqSignal = generateComplexSignal(cosineSignal, sineSignal);
-
     cout << "\n--- Sine Signal Analysis ---\n";
-    cout << "Mean:      " << mean(sineSignal) << "\n";
-    cout << "Peak:      " << peak(sineSignal) << "\n";
-    cout << "RMS:       " << rms(sineSignal) << "\n";
-    cout << "IQ Power:  " << power(iqSignal) << "\n";
+    cout << "Mean:               " << mean(sineSignal) << "\n";
+    cout << "Peak:               " << peak(sineSignal) << "\n";
+    cout << "RMS:                " << rms(sineSignal) << "\n";
+    cout << "IQ Power:           " << power(iqSignal) << "\n";
+    cout << "Estimated Freq:     " << estimateFrequencyZeroCrossing(sineSignal, fs) << " Hz\n";
 
     return 0;
 }
