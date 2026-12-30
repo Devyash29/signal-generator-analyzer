@@ -1,0 +1,17 @@
+# Compiled programs and debug files
+signal_analyzer
+siggen
+src/main
+*.dSYM/
+
+# Generated data
+*.csv
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editor and macOS
+.vscode/
+.DS_Store
