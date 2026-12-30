@@ -2,8 +2,10 @@ import csv
 from pathlib import Path
 import matplotlib.pyplot as plt
 
-csv_path = Path(__file__).resolve().parent / "Complex_Signal_Data.csv"
-results_dir = Path(__file__).resolve().parent.parent / "results"
+project_root = Path(__file__).resolve().parent.parent
+csv_path = project_root / "Complex_Signal_Data.csv"
+results_dir = project_root / "results"
+results_dir.mkdir(exist_ok=True)
 
 t, I, Q = [], [], []
 
@@ -25,7 +27,7 @@ ax1.set_ylabel("Amplitude")
 ax1.grid(True)
 ax1.legend()
 
-# 2. IQ Constellation (Complex Plane)
+# 2. IQ Constellation 
 ax2.plot(I, Q, "o-", markersize=3)
 ax2.set_title("IQ Constellation")
 ax2.set_xlabel("In-Phase (I)")
