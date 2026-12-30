@@ -3,6 +3,8 @@
 #include <vector>
 #include <complex>
 #include <limits>
+#include <fstream>
+#include <string>
 using namespace std;
 
 constexpr double PI = 3.14159265358979323846;
@@ -144,6 +146,24 @@ double estimateFrequencyZeroCrossing(const vector <double> &signal,double fs){
     return frequency;
 }
 
+//CSV Export
+bool exportToCSV(const string& filename, const vector<complex<double>> &iqSignal, double fs){
+    if(iqSignal.empty() || fs <= 0.0){
+        return false;
+    }
+
+    ofstream file(filename);
+    if(!file.is_open()){
+        return false;
+    }
+    file << "n,t,I,Q\n";
+    for(size_t n = 0; n < iqSignal.size();n++){
+        double t = static_cast<double>(n)/fs;
+        file << n << "," << t << "," << iqSignal[n].real() << "," << iqSignal[n].imag() << "\n";
+    }
+    return true;
+}
+
 int main(){
     // Parameters List
     double A,f,fs;
@@ -177,7 +197,7 @@ int main(){
     while(true){
         cout << "Sampling rate(fs): ";
         cin >> fs;
-        if(cin.fail() || fs <= 2 * f){    //Nquist Check
+        if(cin.fail() || fs <= 2 * f){    //Nyquist Check
             cout << "Invalid Sample rate value!\n";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(),'\n');
@@ -207,6 +227,13 @@ int main(){
     cout << "RMS:                " << rms(sineSignal) << "\n";
     cout << "IQ Power:           " << power(iqSignal) << "\n";
     cout << "Estimated Freq:     " << estimateFrequencyZeroCrossing(sineSignal, fs) << " Hz\n";
+
+    if(exportToCSV("Complex_Signal_Data.csv",iqSignal,fs)){
+        cout << "Data is exported to CSV file successfully!\n";
+    }
+    else{
+        cout << "Failed to export CSV\n";
+    }
 
     return 0;
 }
